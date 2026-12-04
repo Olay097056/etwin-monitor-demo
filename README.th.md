@@ -1,6 +1,6 @@
 # ETwin Monitor
 
-[English](README.md) · [▶ เปิดเดโม](https://olay097056.github.io/etwin-monitor-demo/)
+[English](README.md) · [▶ เปิดเดโม](https://olay097056.github.io/etwin-monitor-demo/index.html?v=4d90d31)
 
 เดโมพอร์ตโฟลิโอที่ใช้หน้าจอต้นฉบับของ ETwin Monitor กับข้อมูลสมมติ แสดงวิธีติดตามสถานะเครื่องลงเวลา ดูไฟล์นำเข้า และตรวจรายการที่ถูกตั้งธง
 
