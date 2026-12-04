@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A standalone, simulated time-attendance terminal monitoring dashboard.">
+<title>ETwin Monitor — Interactive Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#121c28;--line:#25384a;--ink:#eef5fa;--muted:#a3b7c9;--green:#59d5b4;--amber:#ffd17c;--red:#ff9a9d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}header,main,footer{width:min(1100px,calc(100% - 40px));margin:auto}header{padding:40px 0 20px}h1,h2,p{margin:0}h1{font-size:clamp(1.9rem,5vw,3.2rem);letter-spacing:-.05em}h2{font-size:1.2rem}header p,footer,.muted,caption{color:var(--muted)}.eyebrow,.pill,th,code{font-family:ui-monospace,monospace}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}nav{display:flex;gap:8px;flex-wrap:wrap;border-block:1px solid var(--line);padding:12px 0}button,select{font:inherit;color:var(--ink);background:#182737;border:1px solid var(--line);padding:8px 13px;border-radius:7px}button{cursor:pointer}button:hover{border-color:var(--green)}button[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#12302e}button:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:3px}.intro{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 0 14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.card,.panel{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px}.card strong{display:block;font-size:1.7rem;line-height:1.2}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}caption{text-align:left;margin:0 0 12px}td,th{padding:10px 10px;border-bottom:1px solid var(--line)}th{font-size:.78rem;color:var(--muted);text-transform:uppercase}tbody tr:last-child td{border-bottom:0}.pill{border:1px solid currentColor;border-radius:20px;font-size:.76rem;padding:2px 7px;display:inline-block}.ok{color:var(--green)}.watch{color:var(--amber)}.error{color:var(--red)}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}footer{padding:25px 0 30px;font-size:.84rem}@media(max-width:550px){header,main,footer{width:calc(100% - 24px)}.stats{grid-template-columns:1fr}.card,.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Interactive demo · simulated data</div><h1>ETwin Monitor</h1><p>Explore terminal health and review sample attendance import anomalies.</p></header>
+<main>
+<nav aria-label="Demo views">
+<button type="button" data-view="overview" aria-pressed="true">Overview</button><button type="button" data-view="terminals" aria-pressed="false">Terminals</button><button type="button" data-view="ingest" aria-pressed="false">Imports</button><button type="button" data-view="records" aria-pressed="false">Flagged records</button><button type="button" data-view="alerts" aria-pressed="false">Alerts &amp; report</button>
+</nav>
+<section id="view" aria-label="Dashboard view"></section>
+</main>
+<footer>Portfolio demo only. All data and terminal IDs are fictional. No sign-in, uploads, or connection to any equipment.</footer>
+<script>
+'use strict';
+const devices=[['Demo-A01','Example Zone A','Healthy','09:14',428],['Demo-A02','Example Zone A','Healthy','09:12',317],['Demo-B01','Example Zone B','Delayed','08:21',102],['Demo-C01','Example Zone C','No feed','—',0],['Demo-C02','Example Zone C','Healthy','09:13',219]];
+const files=[['sample-alpha.txt','09:15','Imported',745],['sample-beta.txt','08:24','Review',102],['sample-gamma.txt','09:16','Imported',219],['sample-replay.txt','09:17','Skipped',0]];
+const flags=[['09:03','Demo-A01','Structural error','Missing required field'],['08:16','Demo-B01','Unusual pattern','Spike in repeated scans'],['08:24','Demo-B01','Structural error','Timestamp outside valid range'],['09:09','Demo-C02','Unusual pattern','Unexpectedly short interval']];
+const alerts=[['Demo-C01','No feed','No import observed in the simulated window'],['Demo-B01','Delayed','Last import older than the demo threshold'],['sample-replay.txt','Skipped','Duplicate example batch was not imported']];
+const modes={overview:'Overview',terminals:'Terminal status',ingest:'Import activity',records:'Flagged records',alerts:'Alerts & report preview'};
+const descriptions={overview:'Sample snapshot · 18 June 2030 · 09:20',terminals:'Inspect which simulated terminals need attention.',ingest:'Review recent deliveries and their example outcomes.',records:'Structural errors and unusual patterns are assessed separately.',alerts:'Review example notifications and a fictional report summary.'};
+const normalize=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls=s=>['No feed','Structural error'].includes(s)?'error':['Delayed','Review','Skipped','Unusual pattern'].includes(s)?'watch':'ok';
+const badge=s=>'<span class="pill '+cls(s)+'">'+normalize(s)+'</span>';
+const stats=(values)=>'<div class="stats">'+values.map(([v,k])=>'<div class="card"><strong>'+normalize(v)+'</strong><span class="muted">'+normalize(k)+'</span></div>').join('')+'</div>';
+function table(caption,heads,rows,pills=[]){return '<div class="panel scroll"><table><caption>'+normalize(caption)+'</caption><thead><tr>'+heads.map((head)=>'<th scope="col">'+normalize(head)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row)=>'<tr>'+row.map((cell,i)=>'<td>'+(pills.includes(i)?badge(cell):normalize(cell))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const terminalTable=(rows)=>table('Simulated terminals',['Terminal','Area','Status','Last import','Imported rows'],rows,[2]);
+const alertTable=()=>table('Example alerts',['Applies to','Status','Reason'],alerts,[1]);
+const flagTable=(type='all')=>table('Sample flags',['Time','Terminal','Classification','Reason'],flags.filter(r=>type==='all'||r[2]===type),[2]);
+const total=devices.reduce((sum,d)=>sum+d[4],0);
+const healthy=devices.filter(d=>d[2]==='Healthy').length;
+const view=document.getElementById('view');
+const buttons=Array.from(document.querySelectorAll('[data-view]'));
+function render(mode){
+  if(!Object.hasOwn(modes,mode)) mode='overview';
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+  const intro='<div class="intro"><div><h2>'+normalize(modes[mode])+'</h2><p class="muted">'+normalize(descriptions[mode])+'</p></div></div>';
+  let body='';
+  if(mode==='overview') body=stats([[healthy+'/'+devices.length,'Healthy terminals'],[total.toLocaleString('en'),'Imported sample rows'],[flags.length,'Flagged sample rows']])+alertTable();
+  if(mode==='terminals') body='<div class="tools"><label><input id="attention" type="checkbox"> Needs attention only</label></div><div id="results">'+terminalTable(devices)+'</div>';
+  if(mode==='ingest') body=table('Simulated import history',['Example file','Received','Status','Imported rows'],files,[2]);
+  if(mode==='records') body='<div class="tools"><label for="classification">Classification</label><select id="classification"><option value="all">All flags</option><option>Structural error</option><option>Unusual pattern</option></select></div><div id="results">'+flagTable()+'</div>';
+  if(mode==='alerts') body=stats([[files.filter(f=>f[2]!=='Skipped').length,'Processed batches'],[flags.filter(f=>f[2]==='Structural error').length,'Structural errors'],[flags.filter(f=>f[2]==='Unusual pattern').length,'Unusual patterns']])+alertTable();
+  view.innerHTML=intro+body;
+  if(mode==='terminals')document.getElementById('attention').addEventListener('change',e=>{document.getElementById('results').innerHTML=terminalTable(e.target.checked?devices.filter(d=>d[2]!=='Healthy'):devices);});
+  if(mode==='records')document.getElementById('classification').addEventListener('change',e=>{document.getElementById('results').innerHTML=flagTable(e.target.value);});
+}
+for(const button of buttons)button.addEventListener('click',()=>{location.hash=button.dataset.view;});
+window.addEventListener('hashchange',()=>render(location.hash.slice(1)));render(location.hash.slice(1));
+</script>
+</body>
+</html>
