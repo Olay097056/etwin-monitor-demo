@@ -2,20 +2,16 @@
 
 [ภาษาไทย](README.th.md) · [▶ Open the live demo](https://olay097056.github.io/etwin-monitor-demo/)
 
-ETwin Monitor is a portfolio demonstration of a time-attendance terminal monitoring dashboard. It shows how an operator can spot silent terminals, trace import status, and review questionable records without treating every anomaly as a broken record.
+Interactive portfolio demo with the original ETwin Monitor interface and fictional data. It illustrates how an operator monitors attendance terminals, reviews file intake, and investigates flagged records.
 
 ## What to try
 
-- **Overview:** see terminal health, example import totals and items that need attention.
-- **Terminals and imports:** filter terminals that need attention and review simulated import outcomes.
-- **Flagged records:** switch between structural errors and unusual patterns.
-- **Alerts & report:** see example notifications and summary counts.
+- Open the dashboard, browse terminals, and drill into one terminal.
+- Inspect simulated file intake and filter records by status; select a record to see its details.
+- Build or download a sample system report and explore the alert settings.
 
 ## Run locally
 
-Open `index.html` in a browser. The demo runs entirely in the browser using HTML, CSS and JavaScript. No installation, backend, login, or external dependencies are required.
+Open index.html in a browser. No installation, login, or backend is required. All records, identifiers, and dates are synthetic. The demo does not connect to equipment or production services; changes and reports are simulated locally.
 
-## Data and scope
-
-The dashboard, dates, identifiers and sample records are fictional. This demo does not connect to attendance devices, process or upload files, or include production source, settings, or data.
-
+Embedded IBM Plex fonts are distributed under the [SIL Open Font License](LICENSE-IBM-Plex.txt).
