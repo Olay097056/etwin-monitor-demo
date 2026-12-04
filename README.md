@@ -1,6 +1,6 @@
 # ETwin Monitor
 
-[ภาษาไทย](README.th.md) · [▶ Open the live demo](https://olay097056.github.io/etwin-monitor-demo/)
+[ภาษาไทย](README.th.md) · [▶ Open the live demo](https://olay097056.github.io/etwin-monitor-demo/index.html?v=4d90d31)
 
 Interactive portfolio demo with the original ETwin Monitor interface and fictional data. It illustrates how an operator monitors attendance terminals, reviews file intake, and investigates flagged records.
 
